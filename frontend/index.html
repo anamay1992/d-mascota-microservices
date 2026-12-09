@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D Mascota - Control de Citas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- VISTA LOGIN -->
+  <section id="login-view" class="login-container">
+    <div class="card login-card">
+      <div class="brand">
+        <h1>🐾 D Mascota</h1>
+        <p>Sistema de Control de Citas Veterinarias</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" placeholder="admin" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••" value="1234" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Ingresar al Dashboard</button>
+      </form>
+      <p id="login-error" class="error-text hidden">Credenciales inválidas. Usa admin / 1234.</p>
+    </div>
+  </section>
+
+  <!-- VISTA DASHBOARD -->
+  <section id="dashboard-view" class="dashboard hidden">
+    <header class="topbar">
+      <div>
+        <h2>🐾 D Mascota — Panel Operativo</h2>
+        <span id="user-badge" class="badge">Usuario: admin</span>
+      </div>
+      <button id="logout-btn" class="btn btn-secondary">Cerrar sesión</button>
+    </header>
+
+    <!-- CONFIGURACIÓN RÁPIDA DE ENDPOINTS -->
+    <div class="card config-bar">
+      <div class="config-grid">
+        <div class="form-group">
+          <label for="url-clientes">URL Clientes y Mascotas</label>
+          <input type="text" id="url-clientes" value="http://localhost:8081" />
+        </div>
+        <div class="form-group">
+          <label for="url-citas">URL Citas</label>
+          <input type="text" id="url-citas" value="http://localhost:8082" />
+        </div>
+        <div class="form-actions">
+          <button id="refresh-all-btn" class="btn btn-primary" type="button">Actualizar datos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <span class="stat-label">Clientes activos</span>
+        <strong id="stat-clientes" class="stat-value">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Mascotas del filtro</span>
+        <strong id="stat-mascotas" class="stat-value">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Citas registradas</span>
+        <strong id="stat-citas" class="stat-value">0</strong>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN DE SECCIONES -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-clientes">Clientes y Mascotas</button>
+      <button class="tab-btn" data-tab="tab-citas">Gestión de Citas</button>
+    </div>
+
+    <div id="feedback-banner" class="banner hidden"></div>
+
+    <!-- SECCIÓN 1: CLIENTES Y MASCOTAS -->
+    <div id="tab-clientes" class="tab-content active">
+      <div class="two-col">
+        <!-- Registrar Cliente -->
+        <div class="card">
+          <h3>Registrar Cliente</h3>
+          <form id="cliente-form">
+            <div class="form-group">
+              <label>DNI</label>
+              <input type="text" name="dni" required placeholder="74859612" />
+            </div>
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" name="nombreCompleto" required placeholder="Lucia Mendoza" />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="text" name="telefono" required placeholder="987654321" />
+            </div>
+            <div class="form-group">
+              <label>Correo</label>
+              <input type="email" name="email" required placeholder="lucia@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Dirección</label>
+              <input type="text" name="direccion" placeholder="Av. Universitaria 123" />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar cliente</button>
+          </form>
+        </div>
+
+        <!-- Registrar Mascota -->
+        <div class="card">
+          <h3>Registrar Mascota</h3>
+          <form id="mascota-form">
+            <div class="form-group">
+              <label>ID Dueño</label>
+              <input type="number" name="duenoId" required min="1" placeholder="1" />
+            </div>
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" name="nombre" required placeholder="Rocky" />
+            </div>
+            <div class="form-group">
+              <label>Especie</label>
+              <select name="especie" required>
+                <option value="PERRO">PERRO</option>
+                <option value="GATO">GATO</option>
+                <option value="AVE">AVE</option>
+                <option value="OTRO">OTRO</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Raza</label>
+              <input type="text" name="raza" placeholder="Mestizo" />
+            </div>
+            <div class="form-group">
+              <label>Peso (kg)</label>
+              <input type="number" step="0.01" name="pesoKg" placeholder="12.5" />
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar mascota</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Listado de Clientes y Mascotas por Dueño -->
+      <div class="card mt-16">
+        <h3>Clientes Registrados</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>DNI</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="clientes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="flex-between">
+          <h3>Mascotas por Dueño</h3>
+          <div class="inline-form">
+            <input type="number" id="filtro-dueno-id" placeholder="ID Dueño (ej. 1)" min="1" />
+            <button id="buscar-mascotas-btn" type="button" class="btn btn-secondary">Ver mascotas</button>
+          </div>
+        </div>
+        <div class="table-wrap mt-12">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Mascota</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Peso (kg)</th>
+                <th>ID Dueño</th>
+              </tr>
+            </thead>
+            <tbody id="mascotas-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: CITAS -->
+    <div id="tab-citas" class="tab-content">
+      <div class="card">
+        <h3>Agendar Nueva Cita</h3>
+        <form id="cita-form" class="grid-form">
+          <div class="form-group">
+            <label>ID Mascota</label>
+            <input type="number" name="mascotaId" required min="1" placeholder="1" />
+          </div>
+          <div class="form-group">
+            <label>Fecha y hora</label>
+            <input type="datetime-local" name="fechaHora" required />
+          </div>
+          <div class="form-group">
+            <label>Veterinario</label>
+            <input type="text" name="veterinario" placeholder="Dr. Carlos Quispe" />
+          </div>
+          <div class="form-group">
+            <label>Motivo</label>
+            <input type="text" name="motivo" required placeholder="Vacunación anual" />
+          </div>
+          <div class="form-group full-span">
+            <label>Observaciones</label>
+            <input type="text" name="observaciones" placeholder="Sin novedades previas" />
+          </div>
+          <div class="form-actions full-span">
+            <button type="submit" class="btn btn-primary">Registrar cita</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card mt-16">
+        <div class="flex-between">
+          <h3>Listado de Citas</h3>
+          <div class="inline-form">
+            <select id="filtro-estado-cita">
+              <option value="">Todos los estados</option>
+              <option value="PENDIENTE">PENDIENTE</option>
+              <option value="CONFIRMADA">CONFIRMADA</option>
+              <option value="ATENDIDA">ATENDIDA</option>
+              <option value="CANCELADA">CANCELADA</option>
+            </select>
+            <button id="filtrar-citas-btn" type="button" class="btn btn-secondary">Filtrar</button>
+          </div>
+        </div>
+        <div class="table-wrap mt-12">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Mascota ID</th>
+                <th>Dueño ID</th>
+                <th>Fecha y Hora</th>
+                <th>Motivo</th>
+                <th>Veterinario</th>
+                <th>Estado</th>
+                <th>Cambiar Estado</th>
+              </tr>
+            </thead>
+            <tbody id="citas-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
