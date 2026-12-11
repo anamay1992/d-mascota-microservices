@@ -1,104 +1,101 @@
 # Guion de exposición: D Mascota (10 minutos, 6 personas)
 
-Cada persona habla más o menos 1 minuto y medio. Léanlo dos o tres veces y después díganlo con sus palabras; leído suena a robot.
+Va de la mano con la presentación de 20 diapositivas (`D_Mascota_Presentacion.pptx`). Cada persona tiene sus diapositivas y su tiempo. Léanlo dos o tres veces y después díganlo con sus palabras; leído suena a robot.
 
-| # | Tema | Tiempo |
-|---|---|---|
-| 1 | El problema y la idea | 1:30 |
-| 2 | Arquitectura de microservicios | 1:30 |
-| 3 | Servicio de clientes y mascotas | 1:30 |
-| 4 | Servicio de citas | 1:30 |
-| 5 | Demo en local | 2:00 |
-| 6 | Demo en la nube y cierre | 2:00 |
+| # | Tema | Diapositivas | Tiempo | Reloj |
+|---|---|---|---|---|
+| 1 | El problema y la idea | 1 a 5 | 1:15 | 0:00 a 1:15 |
+| 2 | Arquitectura de microservicios | 6 a 8 | 1:30 | 1:15 a 2:45 |
+| 3 | Servicio de clientes y mascotas | 9 a 11 | 1:15 | 2:45 a 4:00 |
+| 4 | Servicio de citas | 12 a 14 | 1:15 | 4:00 a 5:15 |
+| 5 | Demo en local y pruebas (parte funcional) | 15 a 17 | 2:15 | 5:15 a 7:30 |
+| 6 | Diagrama físico, nube, costos y cierre (parte funcional) | 18 a 20 | 2:30 | 7:30 a 10:00 |
+
+Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 
 ---
 
-## Persona 1: el problema y la idea (1:30)
+## Persona 1: el problema y la idea (1:15) · diapositivas 1 a 5
 
-> Buenas noches, profesor, compañeros. Nosotros hicimos D Mascota.
+> **[Diap. 1]** Buenas noches, profesor, compañeros. Nosotros hicimos D Mascota, un sistema de citas para veterinarias.
 >
-> La idea salió de algo que pasa en cualquier veterinaria de barrio. Llegas con tu perro a sacar cita y la recepcionista abre un cuaderno o se pone a buscar en el WhatsApp qué horas quedan. A veces dan dos citas a la misma hora y no tienen ni el teléfono del dueño a la mano.
+> **[Diap. 2]** Les vamos a contar el problema, cómo lo armamos y después lo van a ver funcionando en la laptop y en la nube.
 >
-> D Mascota sirve para registrar a los clientes, a sus mascotas y agendar citas sin que se crucen los horarios.
+> **[Diap. 3]** La idea salió de algo que pasa en cualquier veterinaria de barrio. Llegas con tu perro a sacar cita y la recepcionista abre un cuaderno o se pone a buscar en el WhatsApp qué horas quedan. A veces dan dos citas a la misma hora y no tienen ni el teléfono del dueño a la mano.
 >
-> Lo hicimos con microservicios. Mi compañero les explica cómo está armado.
+> **[Diap. 4]** D Mascota sirve para registrar a los clientes, a sus mascotas y agendar citas sin que se crucen los horarios.
+>
+> **[Diap. 5]** En números: dos microservicios, dos bases de datos, once endpoints y veintinueve pruebas automáticas. Mi compañero les explica cómo está armado.
 
-## Persona 2: arquitectura (1:30)
+## Persona 2: arquitectura (1:30) · diapositivas 6 a 8
 
-> Gracias. En vez de una sola aplicación que hace todo, la partimos en dos servicios:
+> **[Diap. 6]** Gracias. En vez de una sola aplicación que hace todo, la partimos en dos servicios: clientes-mascotas, en el puerto 8081, que maneja dueños y mascotas, y citas, en el 8082. Cada uno tiene su propia base de datos en MySQL y no comparten tablas. Si uno necesita un dato del otro, se lo pide por su API.
 >
-> - clientes-mascotas-service, en el puerto 8081, que maneja dueños y mascotas.
-> - citas-service, en el puerto 8082, que maneja las citas.
+> **[Diap. 7]** ¿La ventaja? Si se cae citas, igual puedes registrar clientes. Si un día hay mucha demanda de citas, escalas solo ese servicio. Y cada uno del equipo puede trabajar en su servicio sin pisarse.
 >
-> Cada uno tiene su propia base de datos en MySQL y no comparten tablas. Si uno necesita un dato del otro, se lo pide por su API.
->
-> ¿La ventaja? Si se cae citas, igual puedes registrar clientes. Y si un día hay mucha demanda de citas, escalas solo ese servicio.
->
-> Está hecho en Java 21 con Spring Boot, y cada servicio tiene su Dockerfile para correr igual en la laptop y en la nube. El frontend es una página web sencilla en HTML y JavaScript.
+> **[Diap. 8]** Está hecho en Java 21 con Spring Boot. Cada servicio tiene su Dockerfile para correr igual en la laptop y en la nube, que es Railway. El frontend es una página sencilla en HTML y JavaScript.
 
-## Persona 3: clientes y mascotas (1:30)
+## Persona 3: clientes y mascotas (1:15) · diapositivas 9 a 11
 
-> Este servicio guarda a los dueños, con DNI, nombre, teléfono y correo, y a sus mascotas. Un dueño puede tener varias mascotas.
+> **[Diap. 9]** Este servicio guarda a los dueños, con DNI, nombre, teléfono y correo, y a sus mascotas. Un dueño puede tener varias mascotas.
 >
-> Tiene endpoints REST para registrar y listar clientes, registrar mascotas y ver las mascotas de cada dueño.
+> **[Diap. 10]** Estos son sus endpoints: registrar y listar clientes, registrar mascotas y ver las mascotas de cada dueño.
 >
-> Lo que más cuidamos fueron las validaciones. No deja registrar dos clientes con el mismo DNI ni el mismo correo. Si falta un dato o el correo está mal escrito, lo rechaza. Y si quieres registrar una mascota para un dueño que no existe, te avisa.
->
-> Todos los errores vuelven con un mensaje en español, y la página los muestra tal cual para que la recepcionista entienda qué pasó.
+> **[Diap. 11]** Lo que más cuidamos fueron las validaciones. No deja registrar dos clientes con el mismo DNI ni el mismo correo, eso es un 409. Si falta un dato o el correo está mal escrito, un 400. Y si registras una mascota para un dueño que no existe, un 404. Todos los mensajes salen en español y la página los muestra tal cual.
 
-## Persona 4: citas (1:30)
+## Persona 4: citas (1:15) · diapositivas 12 a 14
 
-> Este servicio agenda las citas: mascota, fecha y hora, motivo, veterinario y estado. El estado puede ser pendiente, confirmada, atendida o cancelada.
+> **[Diap. 12]** Este servicio agenda las citas: mascota, fecha y hora, motivo, veterinario y estado. La cita nace pendiente, se confirma y se atiende, y se puede cancelar en cualquier momento.
 >
-> Lo interesante es que citas no tiene la tabla de mascotas. Cuando creas una cita, le pregunta al otro servicio por HTTP si esa mascota existe, y de ahí saca quién es el dueño. Si el otro servicio está caído, responde un error claro en vez de romperse.
+> **[Diap. 13]** Lo interesante es que citas no tiene la tabla de mascotas. Cuando creas una cita, le pregunta al otro servicio por HTTP si esa mascota existe y de ahí saca quién es el dueño. Si el otro servicio está caído, responde un error claro y no guarda nada.
 >
-> Además tiene sus reglas: no acepta dos citas a la misma hora, no deja agendar en una fecha que ya pasó y solo acepta los cuatro estados válidos.
->
-> Ahora sí, véanlo funcionando.
+> **[Diap. 14]** Además tiene sus reglas: no acepta dos citas a la misma hora, no deja agendar en una fecha que ya pasó y solo acepta los cuatro estados válidos. Ahora sí, véanlo funcionando.
 
-## Persona 5: demo en local (2:00)
+## Persona 5: demo en local y pruebas (2:15) · diapositivas 15 a 17
 
-*(Antes de empezar: MySQL encendido y `levantar.bat` ya ejecutado, con las dos ventanas negras abiertas.)*
+*(Antes: MySQL encendido y `levantar.bat` ya ejecutado, con las dos ventanas negras abiertas. La página local abierta con sesión iniciada. Git Bash abierto en la carpeta del proyecto.)*
 
-> Primero lo corremos en la laptop. Con `levantar.bat` se levantan los dos servicios y se abre la página.
->
-> *(Entra con admin / 1234.)*
->
-> Registro un cliente… listo, aparece en la tabla. Si intento registrarlo otra vez con el mismo DNI, me dice "Ya existe un cliente con ese DNI".
+> **[Diap. 15]** Primero en la laptop. Con `levantar.bat` se levantan los dos servicios y se abre la página. Ya lo dejamos corriendo para no perder tiempo.
+
+*(Cambia a la página local. **Diap. 16** queda de fondo como guía.)*
+
+> Registro un cliente… listo, aparece en la tabla. Si lo intento otra vez con el mismo DNI, me dice "Ya existe un cliente con ese DNI".
 >
 > Le agrego una mascota, Luna, una labrador. Ahora voy a citas y le agendo una vacuna para la próxima semana. Fíjense que el dueño se llenó solo: eso lo trajo el servicio de citas preguntándole al otro servicio.
 >
-> Si pongo otra cita a la misma hora, no me deja. Si pongo una fecha pasada, tampoco. Y cambio el estado a confirmada.
->
-> Y para no quedarnos solo con lo que se ve en pantalla, corremos las pruebas automáticas. En Git Bash, dentro de la carpeta del proyecto:
+> Si pongo otra cita a la misma hora, no me deja. Y la confirmo.
+
+*(Cambia a Git Bash.)*
+
+> **[Diap. 17]** Y para no quedarnos solo con lo que se ve en pantalla, corremos las pruebas automáticas:
 >
 > `bash pruebas-api.sh`
 >
-> *(Esperar unos segundos y señalar la última línea.)*
->
-> Son 29 pruebas: clientes, duplicados, mascotas, citas, horarios cruzados, fechas pasadas, estados inválidos. Ahí dice "29 correctas, 0 fallidas".
->
-> Eso es en local. Ahora mi compañero les muestra lo mismo en la nube.
+> *(Señalar la última línea.)* Son 29 pruebas: clientes, duplicados, mascotas, citas, horarios cruzados, fechas pasadas y estados inválidos. Ahí dice "29 correctas, 0 fallidas". Ahora mi compañero les muestra lo mismo en la nube.
 
-## Persona 6: demo en la nube y cierre (2:00)
+**Tiempos de la demo:** explicación de levantar.bat 0:15 · cliente y DNI repetido 0:30 · mascota y cita 0:40 · cita cruzada y confirmar 0:20 · pruebas 0:30.
 
-*(Tener abierta la URL del frontend en Railway.)*
+## Persona 6: diagrama físico, nube, costos y cierre (2:30) · diapositivas 18 a 20
 
-> Esto que ven ya no está en la laptop. Está en Railway: cada servicio corre en su propio contenedor a partir de su Dockerfile, y Railway también nos da la base MySQL. Las claves de la base no están en el código, van como variables de entorno.
->
-> *(Registra rápido un cliente y una cita en la página de la nube.)*
->
-> Y el mismo script de pruebas lo podemos correr contra la nube, solo cambiando las direcciones:
+*(Antes: la página de la nube abierta y con sesión iniciada en otra pestaña. El comando de pruebas para la nube ya copiado en Git Bash.)*
+
+> **[Diap. 18]** Este es el diagrama físico. Arriba, la nube: el usuario entra por HTTPS a Railway, que reparte a tres contenedores, el frontend con nginx y los dos servicios Spring Boot. Los dos servicios hablan con MySQL por una red privada, y citas le pregunta a clientes por HTTPS. Abajo está lo mismo en la laptop, que es lo que acaban de ver.
+
+*(Cambia a la pestaña de la nube.)*
+
+> Esto ya no está en la laptop. *(Registra un cliente rápido y le agenda una cita.)* Y el mismo script de pruebas, apuntando a la nube:
 >
 > `bash pruebas-api.sh https://clientes-mascotas-service-production.up.railway.app https://citas-service-production-c4b9c25c.up.railway.app`
 >
-> *(Señalar el resultado: 29 correctas, 0 fallidas.)*
+> *(Señalar el resultado.)* Las mismas 29, y pasan todas.
+
+*(Vuelve a la presentación.)*
+
+> **[Diap. 19]** ¿Y cuánto cuesta? Medimos el consumo real en Railway: entre los cuatro servicios usan casi 1 GB de memoria, que es lo que más pesa. Con sus tarifas sale cerca de 11 dólares al mes en el plan Hobby. En local no cuesta nada porque todo es software libre.
 >
-> Las mismas 29 pruebas, ahora en la nube, y pasan todas. En el PDF les dejamos el detalle de cada prueba.
->
-> Lo siguiente sería agregar un servicio de notificaciones para avisarle al dueño cuando confirman su cita, la base de datos ya está diseñada, y un login de verdad, porque el de ahora es de demostración.
->
-> Eso es D Mascota. Gracias, ¿alguna pregunta?
+> **[Diap. 20]** Lo siguiente sería un servicio de notificaciones para avisarle al dueño cuando confirman su cita, un login de verdad con JWT, porque el de ahora es de demostración, y un API Gateway. Eso es D Mascota. Gracias, ¿alguna pregunta?
+
+**Tiempos:** diagrama 0:35 · demo nube 0:30 · pruebas nube 0:30 · costos 0:30 · cierre 0:25.
 
 ---
 
@@ -106,15 +103,18 @@ Cada persona habla más o menos 1 minuto y medio. Léanlo dos o tres veces y des
 
 | Pregunta | Quién | Respuesta corta |
 |---|---|---|
-| ¿Por qué una base de datos por servicio? | Persona 2 | Cada servicio es dueño de sus datos; se pueden cambiar o escalar sin romper al otro. |
+| ¿Por qué una base de datos por servicio? | Persona 2 | Cada servicio es dueño de sus datos; se puede cambiar o escalar sin romper al otro. |
 | ¿Qué pasa si se cae clientes-mascotas? | Persona 4 | Citas responde un error 503 con mensaje claro y no guarda nada. |
 | ¿Cómo evitan citas cruzadas? | Persona 4 | Antes de guardar revisa si ya hay una cita no cancelada a esa hora. |
 | ¿Cómo se comunican los servicios? | Persona 4 | Por HTTP, con REST. |
+| ¿De dónde sale el costo? | Persona 6 | Del consumo medido con `railway metrics` y las tarifas oficiales de Railway (US$ 10 por GB de RAM al mes). |
 | ¿El login es seguro? | Persona 6 | No, es de demostración. Lo siguiente sería autenticación con JWT. |
 
 ## Antes de entrar
 
-- [ ] `levantar.bat` corriendo y probado 10 minutos antes.
-- [ ] La URL de la nube abierta en otra pestaña y probada (la primera carga puede tardar unos segundos).
-- [ ] Un DNI y correo nuevos anotados para cada demo (local y nube).
+- [ ] `levantar.bat` corriendo y probado 10 minutos antes, con la página local abierta y la sesión iniciada.
+- [ ] La página de la nube abierta en otra pestaña y probada (la primera carga puede tardar unos segundos): https://frontend-production-3f5b7e1d.up.railway.app
+- [ ] Git Bash abierto en la carpeta del proyecto con los dos comandos de prueba listos para pegar.
+- [ ] Un DNI y un correo nuevos anotados para cada demo (local y nube).
 - [ ] Zoom del navegador al 125% para que se lea desde atrás.
+- [ ] Un ensayo completo con cronómetro: si se pasan, recorten la cita cruzada de la demo local.
