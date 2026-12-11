@@ -1,9 +1,12 @@
 server:
-  port: ${SERVER_PORT:8082}
+  port: ${PORT:${SERVER_PORT:8082}}
 
 spring:
   application:
     name: citas-service
+  web:
+    error:
+      include-message: always
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/db_citas?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima}
     username: ${SPRING_DATASOURCE_USERNAME:root}

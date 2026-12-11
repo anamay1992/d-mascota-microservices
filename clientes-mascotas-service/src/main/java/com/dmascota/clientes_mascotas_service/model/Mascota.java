@@ -49,6 +49,7 @@ public class Mascota {
     private LocalDateTime creadoEn = LocalDateTime.now();
 
     @JsonProperty("duenoId")
+    @NotNull
     public Long getDuenoId() {
         if (dueno != null) {
             return dueno.getId();
@@ -57,7 +58,6 @@ public class Mascota {
     }
 
     @JsonProperty("duenoId")
-    @NotNull
     public void setDuenoId(Long duenoId) {
         this.duenoIdInput = duenoId;
     }

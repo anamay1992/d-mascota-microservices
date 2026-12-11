@@ -11,6 +11,11 @@ const feedbackBanner = document.getElementById("feedback-banner");
 const clientesBaseUrlInput = document.getElementById("url-clientes");
 const citasBaseUrlInput = document.getElementById("url-citas");
 
+// Toma las URLs de config.js (si existe) para no tener que escribirlas a mano en la nube.
+const config = window.DMASCOTA_CONFIG || {};
+if (config.clientesUrl) clientesBaseUrlInput.value = config.clientesUrl;
+if (config.citasUrl) citasBaseUrlInput.value = config.citasUrl;
+
 function getClientesUrl() {
   return clientesBaseUrlInput.value.trim().replace(/\/+$/, "");
 }
@@ -150,6 +155,8 @@ async function verMascotasDeDueno(duenoId) {
       </tr>
     `).join("") || `<tr><td colspan="6">Este dueño no tiene mascotas registradas</td></tr>`;
   } catch (err) {
+    document.getElementById("stat-mascotas").textContent = 0;
+    tbody.innerHTML = `<tr><td colspan="6">${err.message}</td></tr>`;
     showBanner(err.message, true);
   }
 }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama físico - D Mascota</title>
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  svg { display: block; font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  .t { font-size: 22px; font-weight: 700; fill: #1F4F48; }
+  .h { font-size: 17px; font-weight: 700; fill: #ffffff; }
+  .hd { font-size: 17px; font-weight: 700; fill: #1F4F48; }
+  .s { font-size: 13px; fill: #ffffff; }
+  .sd { font-size: 13px; fill: #1B2B2A; }
+  .m { font-size: 12px; fill: #52605D; font-style: italic; }
+  .lbl { font-size: 12.5px; fill: #2F6F62; font-weight: 600; }
+  .lblo { font-size: 12.5px; fill: #C46A1E; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6F62"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2994A"/></marker>
+  </defs>
+
+  <text x="40" y="48" class="t" style="font-size:30px">Diagrama físico del sistema D Mascota</text>
+  <text x="40" y="78" class="m" style="font-size:15px">Despliegue en producción (Railway) y entorno local de desarrollo · diciembre 2026</text>
+
+  <!-- Usuario -->
+  <rect x="40" y="250" width="200" height="190" rx="16" fill="#EAF4F1"/>
+  <rect x="80" y="280" width="120" height="78" rx="6" fill="#1F4F48"/>
+  <rect x="90" y="290" width="100" height="58" rx="3" fill="#8CC7B5"/>
+  <rect x="62" y="362" width="156" height="10" rx="4" fill="#1F4F48"/>
+  <text x="140" y="402" class="hd" text-anchor="middle">Usuario</text>
+  <text x="140" y="424" class="sd" text-anchor="middle">Navegador web</text>
+
+  <!-- Internet -->
+  <ellipse cx="370" cy="345" rx="85" ry="58" fill="#FFFFFF" stroke="#8CC7B5" stroke-width="3"/>
+  <text x="370" y="340" class="hd" text-anchor="middle">Internet</text>
+  <text x="370" y="362" class="sd" text-anchor="middle">HTTPS (TLS)</text>
+  <line x1="240" y1="345" x2="283" y2="345" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- Railway -->
+  <rect x="490" y="105" width="1070" height="520" rx="20" fill="#F4F9F7" stroke="#1F4F48" stroke-width="3"/>
+  <text x="515" y="140" class="t">Railway · proyecto d-mascota · entorno production</text>
+  <text x="515" y="164" class="m" style="font-size:14px">Región us-east (iad) · cada servicio es un contenedor Docker independiente · dominios *.up.railway.app</text>
+
+  <!-- Edge / proxy -->
+  <rect x="515" y="190" width="150" height="400" rx="14" fill="#2F6F62"/>
+  <text x="590" y="370" class="h" text-anchor="middle">Proxy de</text>
+  <text x="590" y="392" class="h" text-anchor="middle">Railway</text>
+  <text x="590" y="418" class="s" text-anchor="middle">HTTPS → :8080</text>
+  <line x1="455" y1="345" x2="513" y2="345" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- frontend -->
+  <rect x="720" y="190" width="330" height="110" rx="14" fill="#F2994A"/>
+  <text x="740" y="222" class="h">frontend</text>
+  <text x="740" y="246" class="s">nginx 1.27 (alpine) · puerto 8080</text>
+  <text x="740" y="268" class="s">index.html · app.js · config.js · styles.css</text>
+  <text x="740" y="289" class="s">RAM usada ≈ 3 MB</text>
+
+  <!-- clientes -->
+  <rect x="720" y="335" width="330" height="120" rx="14" fill="#1F8A70"/>
+  <text x="740" y="367" class="h">clientes-mascotas-service</text>
+  <text x="740" y="391" class="s">Java 21 (eclipse-temurin JRE) · Spring Boot</text>
+  <text x="740" y="413" class="s">puerto 8080 · /api/clientes · /api/mascotas</text>
+  <text x="740" y="435" class="s">RAM usada ≈ 285 MB</text>
+
+  <!-- citas -->
+  <rect x="720" y="485" width="330" height="110" rx="14" fill="#1F8A70"/>
+  <text x="740" y="517" class="h">citas-service</text>
+  <text x="740" y="541" class="s">Java 21 (eclipse-temurin JRE) · Spring Boot</text>
+  <text x="740" y="563" class="s">puerto 8080 · /api/citas · RAM ≈ 290 MB</text>
+
+  <line x1="665" y1="245" x2="718" y2="245" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="665" y1="395" x2="718" y2="395" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="665" y1="540" x2="718" y2="540" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- citas -> clientes -->
+  <path d="M1050,520 C1110,520 1110,420 1052,420" fill="none" stroke="#F2994A" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#o)"/>
+  <text x="1112" y="462" class="lblo">HTTPS REST</text>
+  <text x="1112" y="479" class="lblo">GET /api/mascotas/{id}</text>
+
+  <!-- MySQL -->
+  <rect x="1270" y="300" width="260" height="250" rx="14" fill="#1F4F48"/>
+  <ellipse cx="1400" cy="340" rx="60" ry="16" fill="#8CC7B5"/>
+  <rect x="1340" y="340" width="120" height="58" fill="#8CC7B5"/>
+  <ellipse cx="1400" cy="398" rx="60" ry="16" fill="#6FB3A0"/>
+  <text x="1400" y="448" class="h" text-anchor="middle">MySQL 9</text>
+  <text x="1400" y="472" class="s" text-anchor="middle">mysql.railway.internal:3306</text>
+  <text x="1400" y="494" class="s" text-anchor="middle">db_clientes_mascotas · db_citas</text>
+  <text x="1400" y="516" class="s" text-anchor="middle">Volumen 500 MB (169 MB usados)</text>
+  <text x="1400" y="538" class="s" text-anchor="middle">RAM ≈ 420 MB</text>
+
+  <line x1="1050" y1="380" x2="1268" y2="380" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="1050" y1="560" x2="1268" y2="500" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+  <text x="1105" y="370" class="lbl">JDBC · red privada</text>
+  <text x="1105" y="560" class="lbl">JDBC · red privada</text>
+
+  <!-- Local -->
+  <rect x="40" y="660" width="1520" height="210" rx="20" fill="#FFFFFF" stroke="#8CC7B5" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="65" y="697" class="t">Entorno local (laptop Windows) · se levanta con levantar.bat</text>
+  <rect x="65" y="720" width="330" height="120" rx="14" fill="#EAF4F1"/>
+  <text x="85" y="752" class="hd">Navegador</text>
+  <text x="85" y="776" class="sd">frontend/index.html (archivo local)</text>
+  <text x="85" y="798" class="sd">usa http://localhost:8081 y :8082</text>
+  <rect x="440" y="720" width="330" height="120" rx="14" fill="#1F8A70"/>
+  <text x="460" y="752" class="h">clientes-mascotas-service</text>
+  <text x="460" y="776" class="s">mvn spring-boot:run · puerto 8081</text>
+  <text x="460" y="798" class="s">Java 21+ · Maven 3.9</text>
+  <rect x="815" y="720" width="330" height="120" rx="14" fill="#1F8A70"/>
+  <text x="835" y="752" class="h">citas-service</text>
+  <text x="835" y="776" class="s">mvn spring-boot:run · puerto 8082</text>
+  <text x="835" y="798" class="s">llama a localhost:8081</text>
+  <rect x="1190" y="720" width="340" height="120" rx="14" fill="#1F4F48"/>
+  <text x="1210" y="752" class="h">MySQL 9.3 (servicio Windows)</text>
+  <text x="1210" y="776" class="s">localhost:3306 · usuario root</text>
+  <text x="1210" y="798" class="s">bases creadas automáticamente</text>
+  <line x1="395" y1="780" x2="438" y2="780" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="813" y1="780" x2="772" y2="780" stroke="#F2994A" stroke-width="3" marker-end="url(#o)"/>
+  <line x1="1145" y1="780" x2="1188" y2="780" stroke="#2F6F62" stroke-width="3" marker-end="url(#a)"/>
+</svg>
+</body>
+</html>

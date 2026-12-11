@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface MascotaRepository extends JpaRepository<Mascota, Long> {
-    List<Mascota> findByDuenoIdAndActivoTrue(Long duenoId);
+    List<Mascota> findByDueno_IdAndActivoTrue(Long duenoId);
 }

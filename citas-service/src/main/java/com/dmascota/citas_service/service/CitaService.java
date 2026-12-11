@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -26,6 +27,10 @@ public class CitaService {
     public record EstadoRequest(String estado) {}
 
     public Cita crear(Cita cita) {
+        if (cita.getFechaHora().isBefore(LocalDateTime.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se puede agendar una cita en el pasado");
+        }
+
         MascotaResumen mascota;
         try {
             mascota = restClient.get()
@@ -64,8 +69,11 @@ public class CitaService {
     }
 
     public Cita actualizarEstado(Long id, String nuevoEstado) {
+        if (nuevoEstado == null || nuevoEstado.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Debe indicar el estado de la cita");
+        }
         Cita cita = obtenerPorId(id);
-        String estadoNormalizado = nuevoEstado.toUpperCase();
+        String estadoNormalizado = nuevoEstado.trim().toUpperCase();
         List<String> permitidos = List.of("PENDIENTE", "CONFIRMADA", "ATENDIDA", "CANCELADA");
         if (!permitidos.contains(estadoNormalizado)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Estado de cita no válido");

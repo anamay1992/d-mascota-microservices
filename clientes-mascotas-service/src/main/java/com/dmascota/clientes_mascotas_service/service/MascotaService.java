@@ -46,6 +46,6 @@ public class MascotaService {
         if (!duenoRepository.existsById(duenoId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Dueño no encontrado");
         }
-        return mascotaRepository.findByDuenoIdAndActivoTrue(duenoId);
+        return mascotaRepository.findByDueno_IdAndActivoTrue(duenoId);
     }
 }
