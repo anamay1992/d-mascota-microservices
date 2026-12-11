@@ -8,10 +8,10 @@ Va de la mano con la presentación de 20 diapositivas (`D_Mascota_Presentacion.p
 | 2 | Arquitectura de microservicios | 6 a 8 | 1:30 | 1:30 a 3:00 |
 | 3 | Servicio de clientes y mascotas | 9 a 11 | 1:15 | 3:00 a 4:15 |
 | 4 | Servicio de citas | 12 a 14 | 1:00 | 4:15 a 5:15 |
-| 5 | Demo en local y pruebas (parte funcional) | 15 a 17 | 2:15 | 5:15 a 7:30 |
-| 6 | Diagrama físico, nube, costos y cierre (parte funcional) | 18 a 20 | 2:30 | 7:30 a 10:00 |
+| 5 | Demo y pruebas en la nube (parte funcional) | 15 a 17 | 2:15 | 5:15 a 7:30 |
+| 6 | Diagrama físico, logs en Railway, costos y cierre (parte funcional) | 18 a 20 | 2:30 | 7:30 a 10:00 |
 
-Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
+Teoría: 5:15. Parte funcional, toda en la nube: 4:45. Lo local queda como plan B, solo si el profesor lo pide.
 
 ---
 
@@ -19,7 +19,7 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 
 > **[Diap. 1]** Buenas noches, profesor, compañeros. Nosotros hicimos D Mascota, un sistema de citas para veterinarias.
 >
-> **[Diap. 2]** Les vamos a contar el problema, cómo lo armamos y después lo van a ver funcionando en la laptop y en la nube.
+> **[Diap. 2]** Les vamos a contar el problema, cómo lo armamos y después lo van a ver funcionando en la nube.
 >
 > **[Diap. 3]** El problema lo vemos en muchas veterinarias pequeñas, las de barrio. Las citas se manejan a mano, en un cuaderno o en el WhatsApp. ¿Qué pasa? Que a veces dan dos citas para el mismo horario. Los datos de los clientes y de sus mascotas están dispersos y cuesta encontrarlos. No hay un control de horarios, ni del estado de cada cita, ni del historial de la mascota. Y cuando hay que confirmar o mover una cita, se pierde tiempo buscando el teléfono del dueño.
 >
@@ -53,53 +53,62 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 >
 > **[Diap. 14]** Además tiene sus reglas: no acepta dos citas a la misma hora, no deja agendar en una fecha que ya pasó y solo acepta los cuatro estados válidos. Ahora sí, véanlo funcionando.
 
-## Persona 5: demo en local y pruebas (2:15) · diapositivas 15 a 17
+## Persona 5: demo y pruebas en la nube (2:15) · diapositivas 15 a 17
 
-*(Antes: MySQL encendido y `levantar.bat` ya ejecutado, con las dos ventanas negras abiertas. La página local abierta con sesión iniciada. Git Bash abierto en la carpeta del proyecto.)*
+*(Antes: en el navegador, tres pestañas abiertas: el health de clientes, el health de citas y la página de la nube con la sesión iniciada. Git Bash abierto en la carpeta del proyecto con el comando de pruebas listo para pegar.)*
 
-> **[Diap. 15]** Primero en la laptop. Con `levantar.bat` se levantan los dos servicios y se abre la página. Ya lo dejamos corriendo para no perder tiempo.
+> **[Diap. 15]** Ahora sí, lo vemos funcionando, y todo esto está en la nube, en Railway. Primero, que los microservicios estén vivos.
 
-*(Cambia a la página local. **Diap. 16** queda de fondo como guía.)*
+*(Muestra las dos pestañas de health.)*
+
+> Este es clientes y este es citas: los dos responden "status UP". Y esta es la página, que también está en Railway. Entro con admin y 1234.
+
+*(Cambia a la página de la nube. **Diap. 16** queda de fondo como guía.)*
 
 > Registro un cliente… listo, aparece en la tabla. Si lo intento otra vez con el mismo DNI, me dice "Ya existe un cliente con ese DNI".
 >
-> Le agrego una mascota, Luna, una labrador. Ahora voy a citas y le agendo una vacuna para la próxima semana. Fíjense que el dueño se llenó solo: eso lo trajo el servicio de citas preguntándole al otro servicio.
+> Le agrego una mascota, Luna, una labrador. Ahora voy a citas y le agendo una vacuna para la próxima semana. Fíjense que el dueño se llenó solo: eso lo trajo el servicio de citas preguntándole al otro servicio, aquí en la nube.
 >
 > Si pongo otra cita a la misma hora, no me deja. Y la confirmo.
 
 *(Cambia a Git Bash.)*
 
-> **[Diap. 17]** Y para no quedarnos solo con lo que se ve en pantalla, corremos las pruebas automáticas:
->
-> `bash pruebas-api.sh`
->
-> *(Señalar la última línea.)* Son 29 pruebas: clientes, duplicados, mascotas, citas, horarios cruzados, fechas pasadas y estados inválidos. Ahí dice "29 correctas, 0 fallidas". Ahora mi compañero les muestra lo mismo en la nube.
-
-**Tiempos de la demo:** explicación de levantar.bat 0:15 · cliente y DNI repetido 0:30 · mascota y cita 0:40 · cita cruzada y confirmar 0:20 · pruebas 0:30.
-
-## Persona 6: diagrama físico, nube, costos y cierre (2:30) · diapositivas 18 a 20
-
-*(Antes: la página de la nube abierta y con sesión iniciada en otra pestaña. El comando de pruebas para la nube ya copiado en Git Bash.)*
-
-> **[Diap. 18]** Este es el diagrama físico. Arriba, la nube: el usuario entra por HTTPS a Railway, que reparte a tres contenedores, el frontend con nginx y los dos servicios Spring Boot. Los dos servicios hablan con MySQL por una red privada, y citas le pregunta a clientes por HTTPS. Abajo está lo mismo en la laptop, que es lo que acaban de ver.
-
-*(Cambia a la pestaña de la nube.)*
-
-> Esto ya no está en la laptop. *(Registra un cliente rápido y le agenda una cita.)* Y el mismo script de pruebas, apuntando a la nube:
+> **[Diap. 17]** Y para no quedarnos solo con lo que se ve en pantalla, corremos las pruebas automáticas contra la nube:
 >
 > `bash pruebas-api.sh https://clientes-mascotas-service-production.up.railway.app https://citas-service-production-c4b9c25c.up.railway.app`
 >
-> *(Señalar el resultado.)* Las mismas 29, y pasan todas.
+> *(Señalar la última línea.)* Son 29 pruebas: clientes, duplicados, mascotas, citas, horarios cruzados, fechas pasadas y estados inválidos. Ahí dice "29 correctas, 0 fallidas". Mi compañero les explica cómo está montado esto.
+
+**Tiempos de la demo:** health de los servicios 0:20 · cliente y DNI repetido 0:30 · mascota y cita 0:35 · cita cruzada y confirmar 0:20 · pruebas 0:30.
+
+## Persona 6: diagrama físico, logs, costos y cierre (2:30) · diapositivas 18 a 20
+
+*(Antes: railway.com abierto en otra pestaña con el proyecto d-mascota, con la sesión iniciada.)*
+
+> **[Diap. 18]** Lo que acaban de ver corre así. El usuario entra por HTTPS a Railway, que reparte a cuatro contenedores Docker: el frontend con nginx, los dos microservicios Spring Boot y MySQL con su volumen. Los servicios hablan con MySQL por una red privada y citas le pregunta a clientes por HTTPS. Las claves de la base van como variables de entorno, no en el código.
+
+*(Cambia a Railway.)*
+
+> Aquí está el proyecto en Railway: estos son los cuatro contenedores. *(Clic en citas-service, Deployments, View logs, pestaña HTTP Logs.)* Y estos son los logs de citas: aquí aparecen las peticiones que acabamos de hacer, el POST de la cita con su código y su tiempo.
 
 *(Vuelve a la presentación.)*
 
-> **[Diap. 19]** ¿Y cuánto cuesta? Medimos el consumo real en Railway: entre los cuatro servicios usan casi 1 GB de memoria, que es lo que más pesa. Con sus tarifas sale cerca de 11 dólares al mes en el plan Hobby. En local no cuesta nada porque todo es software libre.
+> **[Diap. 19]** ¿Y cuánto cuesta? Medimos el consumo real en Railway: entre los cuatro servicios usan casi 1 GB de memoria, que es lo que más pesa. Con sus tarifas sale cerca de 11 dólares al mes en el plan Hobby.
 >
 > **[Diap. 20]** Lo siguiente sería un servicio de notificaciones para avisarle al dueño cuando confirman su cita, un login de verdad con JWT, porque el de ahora es de demostración, y un API Gateway. Eso es D Mascota. Gracias, ¿alguna pregunta?
 
-**Tiempos:** diagrama 0:35 · demo nube 0:30 · pruebas nube 0:30 · costos 0:30 · cierre 0:25.
+**Tiempos:** diagrama 0:40 · Railway y logs 0:40 · costos 0:30 · cierre 0:25 · margen 0:15.
 
----
+## Plan B: si el profesor pide verlo en local
+
+No está en los 10 minutos; solo si lo piden.
+
+1. MySQL encendido en `localhost:3306` (usuario root). Las bases y las tablas se crean solas.
+2. Doble clic en `levantar.bat`, en la carpeta del proyecto. Se abren dos ventanas negras, una por microservicio, con sus logs. Esperar a que digan `Tomcat started on port 8081` y `8082`; luego se abre la página sola.
+3. Entrar con admin / 1234 y registrar un cliente y una cita.
+4. Pruebas en local, en Git Bash: `bash pruebas-api.sh` (sin URLs usa localhost). Debe decir 29 correctas, 0 fallidas.
+
+Frase: "Es el mismo código; en local cada servicio corre en su puerto, 8081 y 8082, con MySQL de la laptop, y en la nube cada uno corre en su contenedor."
 
 ## Direcciones para mostrar en la nube
 
@@ -129,9 +138,10 @@ Si el profesor pide ver un microservicio, abrir su `/actuator/health` y luego su
 
 ## Antes de entrar
 
-- [ ] `levantar.bat` corriendo y probado 10 minutos antes, con la página local abierta y la sesión iniciada.
-- [ ] La página de la nube abierta en otra pestaña y probada (la primera carga puede tardar unos segundos): https://frontend-production-3f5b7e1d.up.railway.app
-- [ ] Git Bash abierto en la carpeta del proyecto con los dos comandos de prueba listos para pegar.
-- [ ] Un DNI y un correo nuevos anotados para cada demo (local y nube).
+- [ ] Las tres pestañas de la nube abiertas y probadas 10 minutos antes (la primera carga puede tardar unos segundos): health de clientes, health de citas y la página con la sesión iniciada.
+- [ ] railway.com abierto con la sesión iniciada en el proyecto d-mascota.
+- [ ] Git Bash abierto en la carpeta del proyecto con el comando de pruebas de la nube listo para pegar.
+- [ ] Un DNI y un correo nuevos anotados para la demo.
 - [ ] Zoom del navegador al 125% para que se lea desde atrás.
-- [ ] Un ensayo completo con cronómetro: si se pasan, recorten la cita cruzada de la demo local.
+- [ ] Por si piden local (plan B): MySQL encendido y `levantar.bat` probado antes.
+- [ ] Un ensayo completo con cronómetro: si se pasan, recorten la cita cruzada de la demo.
