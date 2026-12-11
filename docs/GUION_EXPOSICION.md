@@ -74,9 +74,11 @@ Teoría: 5:15. Parte funcional, toda en la nube: 4:45. Lo local queda como plan 
 *(Cambia a Git Bash.)*
 
 > **[Diap. 17]** Y para no quedarnos solo con lo que se ve en pantalla, corremos las pruebas automáticas contra la nube:
->
-> `bash pruebas-api.sh https://clientes-mascotas-service-production.up.railway.app https://citas-service-production-c4b9c25c.up.railway.app`
->
+
+*(Copiar el comando de abajo y pegarlo en Git Bash, dentro de la carpeta del proyecto. No es un link: no hacer clic.)*
+
+`bash pruebas-api.sh https://clientes-mascotas-service-production.up.railway.app https://citas-service-production-c4b9c25c.up.railway.app`
+
 > *(Señalar la última línea.)* Son 29 pruebas: clientes, duplicados, mascotas, citas, horarios cruzados, fechas pasadas y estados inválidos. Ahí dice "29 correctas, 0 fallidas". Mi compañero les explica cómo está montado esto.
 
 **Tiempos de la demo:** health de los servicios 0:20 · cliente y DNI repetido 0:30 · mascota y cita 0:35 · cita cruzada y confirmar 0:20 · pruebas 0:30.
@@ -112,17 +114,19 @@ Frase: "Es el mismo código; en local cada servicio corre en su puerto, 8081 y 8
 
 ## Direcciones para mostrar en la nube
 
-Los microservicios son APIs: si se abre su dirección sola (sin ruta), Spring Boot muestra "Whitelabel Error Page" con un 404. Eso es normal, no está caído. Siempre abrir con la ruta completa.
+Si se abre la dirección sola de un microservicio, muestra su nombre, que está en línea y la lista de sus endpoints. Para ver datos, abrir con la ruta completa.
 
 | Qué se muestra | Dirección |
 |---|---|
+| Presentación de clientes-mascotas (nombre y endpoints) | https://clientes-mascotas-service-production.up.railway.app |
+| Presentación de citas (nombre y endpoints) | https://citas-service-production-c4b9c25c.up.railway.app |
 | Página del sistema (admin / 1234) | https://frontend-production-3f5b7e1d.up.railway.app |
 | clientes-mascotas está vivo (`{"status":"UP"}`) | https://clientes-mascotas-service-production.up.railway.app/actuator/health |
 | Lista de clientes (JSON) | https://clientes-mascotas-service-production.up.railway.app/api/clientes |
 | citas está vivo (`{"status":"UP"}`) | https://citas-service-production-c4b9c25c.up.railway.app/actuator/health |
 | Lista de citas (JSON) | https://citas-service-production-c4b9c25c.up.railway.app/api/citas |
 
-Si el profesor pide ver un microservicio, abrir su `/actuator/health` y luego su `/api/...`. Frase: "Es una API REST; no tiene página en la raíz, expone sus endpoints en /api y el frontend los consume."
+Si el profesor pide ver un microservicio, abrir su `/actuator/health` y luego su `/api/...`. Frase: "Es una API REST: en la raíz dice qué endpoints tiene, los datos están en /api y el frontend los consume."
 
 ## Si preguntan
 
