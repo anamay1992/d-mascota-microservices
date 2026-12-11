@@ -32,3 +32,4 @@ bash pruebas-api.sh https://clientes-mascotas-service-production.up.railway.app 
 - `D_Mascota_Presentacion.pptx`: presentación de 20 diapositivas con el resumen de costos
 - `Guion_Exposicion_D_Mascota.pdf` y `GUION_EXPOSICION.md`: guion para 6 expositores
 - `DESPLIEGUE_CLOUD.md`: guía de despliegue en Railway
+- `Problemas_Despliegue_Cloud.pdf` y `PROBLEMAS_DESPLIEGUE_CLOUD.md`: problemas del despliegue, soluciones y riesgos

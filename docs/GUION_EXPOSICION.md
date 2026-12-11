@@ -110,6 +110,7 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 | ¿Cómo evitan citas cruzadas? | Persona 4 | Antes de guardar revisa si ya hay una cita no cancelada a esa hora. |
 | ¿Cómo se comunican los servicios? | Persona 4 | Por HTTP, con REST. |
 | ¿De dónde sale el costo? | Persona 6 | Del consumo medido con `railway metrics` y las tarifas oficiales de Railway (US$ 10 por GB de RAM al mes). |
+| ¿Qué problemas tuvieron al subirlo a la nube? | Persona 6 | Railway asigna su propio puerto (lo hicimos configurable con `PORT`); el frontend apuntaba a localhost (lo resolvimos con `config.js`); las claves no podían ir en el código (variables de entorno); y una construcción falló porque Maven Central bloqueó tantas descargas (se redesplegó). Detalle en `Problemas_Despliegue_Cloud.pdf`. |
 | ¿El login es seguro? | Persona 6 | No, es de demostración. Lo siguiente sería autenticación con JWT. |
 
 ## Antes de entrar
