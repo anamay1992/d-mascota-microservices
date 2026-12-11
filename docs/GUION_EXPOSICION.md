@@ -4,10 +4,10 @@ Va de la mano con la presentación de 20 diapositivas (`D_Mascota_Presentacion.p
 
 | # | Tema | Diapositivas | Tiempo | Reloj |
 |---|---|---|---|---|
-| 1 | El problema y la idea | 1 a 5 | 1:15 | 0:00 a 1:15 |
-| 2 | Arquitectura de microservicios | 6 a 8 | 1:30 | 1:15 a 2:45 |
-| 3 | Servicio de clientes y mascotas | 9 a 11 | 1:15 | 2:45 a 4:00 |
-| 4 | Servicio de citas | 12 a 14 | 1:15 | 4:00 a 5:15 |
+| 1 | El problema y la idea | 1 a 5 | 1:30 | 0:00 a 1:30 |
+| 2 | Arquitectura de microservicios | 6 a 8 | 1:30 | 1:30 a 3:00 |
+| 3 | Servicio de clientes y mascotas | 9 a 11 | 1:15 | 3:00 a 4:15 |
+| 4 | Servicio de citas | 12 a 14 | 1:00 | 4:15 a 5:15 |
 | 5 | Demo en local y pruebas (parte funcional) | 15 a 17 | 2:15 | 5:15 a 7:30 |
 | 6 | Diagrama físico, nube, costos y cierre (parte funcional) | 18 a 20 | 2:30 | 7:30 a 10:00 |
 
@@ -15,15 +15,17 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 
 ---
 
-## Persona 1: el problema y la idea (1:15) · diapositivas 1 a 5
+## Persona 1: el problema y la idea (1:30) · diapositivas 1 a 5
 
 > **[Diap. 1]** Buenas noches, profesor, compañeros. Nosotros hicimos D Mascota, un sistema de citas para veterinarias.
 >
 > **[Diap. 2]** Les vamos a contar el problema, cómo lo armamos y después lo van a ver funcionando en la laptop y en la nube.
 >
-> **[Diap. 3]** La idea salió de algo que pasa en cualquier veterinaria de barrio. Llegas con tu perro a sacar cita y la recepcionista abre un cuaderno o se pone a buscar en el WhatsApp qué horas quedan. A veces dan dos citas a la misma hora y no tienen ni el teléfono del dueño a la mano.
+> **[Diap. 3]** El problema lo vemos en muchas veterinarias pequeñas, las de barrio. Las citas se manejan a mano, en un cuaderno o en el WhatsApp. ¿Qué pasa? Que a veces dan dos citas para el mismo horario. Los datos de los clientes y de sus mascotas están dispersos y cuesta encontrarlos. No hay un control de horarios, ni del estado de cada cita, ni del historial de la mascota. Y cuando hay que confirmar o mover una cita, se pierde tiempo buscando el teléfono del dueño.
 >
-> **[Diap. 4]** D Mascota sirve para registrar a los clientes, a sus mascotas y agendar citas sin que se crucen los horarios.
+> Al final eso trae errores de horario, se pierde información y la atención a las mascotas es menos eficiente.
+>
+> **[Diap. 4]** D Mascota resuelve eso. Registra a los clientes y a sus mascotas, agenda las citas de forma ordenada, no deja que se crucen los horarios, tiene toda la información en un solo lugar y maneja el estado de cada cita: pendiente, confirmada, atendida o cancelada.
 >
 > **[Diap. 5]** En números: dos microservicios, dos bases de datos, once endpoints y veintinueve pruebas automáticas. Mi compañero les explica cómo está armado.
 
@@ -43,9 +45,9 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 >
 > **[Diap. 11]** Lo que más cuidamos fueron las validaciones. No deja registrar dos clientes con el mismo DNI ni el mismo correo, eso es un 409. Si falta un dato o el correo está mal escrito, un 400. Y si registras una mascota para un dueño que no existe, un 404. Todos los mensajes salen en español y la página los muestra tal cual.
 
-## Persona 4: citas (1:15) · diapositivas 12 a 14
+## Persona 4: citas (1:00) · diapositivas 12 a 14
 
-> **[Diap. 12]** Este servicio agenda las citas: mascota, fecha y hora, motivo, veterinario y estado. La cita nace pendiente, se confirma y se atiende, y se puede cancelar en cualquier momento.
+> **[Diap. 12]** Este servicio agenda las citas. Como vieron al inicio, cada cita tiene estado: nace pendiente, se confirma, se atiende, y se puede cancelar en cualquier momento.
 >
 > **[Diap. 13]** Lo interesante es que citas no tiene la tabla de mascotas. Cuando creas una cita, le pregunta al otro servicio por HTTP si esa mascota existe y de ahí saca quién es el dueño. Si el otro servicio está caído, responde un error claro y no guarda nada.
 >
