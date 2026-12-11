@@ -101,6 +101,20 @@ Teoría: 5:15. Parte funcional (demos y pruebas): 4:45.
 
 ---
 
+## Direcciones para mostrar en la nube
+
+Los microservicios son APIs: si se abre su dirección sola (sin ruta), Spring Boot muestra "Whitelabel Error Page" con un 404. Eso es normal, no está caído. Siempre abrir con la ruta completa.
+
+| Qué se muestra | Dirección |
+|---|---|
+| Página del sistema (admin / 1234) | https://frontend-production-3f5b7e1d.up.railway.app |
+| clientes-mascotas está vivo (`{"status":"UP"}`) | https://clientes-mascotas-service-production.up.railway.app/actuator/health |
+| Lista de clientes (JSON) | https://clientes-mascotas-service-production.up.railway.app/api/clientes |
+| citas está vivo (`{"status":"UP"}`) | https://citas-service-production-c4b9c25c.up.railway.app/actuator/health |
+| Lista de citas (JSON) | https://citas-service-production-c4b9c25c.up.railway.app/api/citas |
+
+Si el profesor pide ver un microservicio, abrir su `/actuator/health` y luego su `/api/...`. Frase: "Es una API REST; no tiene página en la raíz, expone sus endpoints en /api y el frontend los consume."
+
 ## Si preguntan
 
 | Pregunta | Quién | Respuesta corta |
